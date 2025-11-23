@@ -1,0 +1,175 @@
+@startuml Object_Diagram_1_Before_Modification
+
+top to bottom direction
+
+object ":Document" as doc {
+}
+
+object ":CharacterPropertiesFactory" as factory {
+}
+
+together {
+  object "prop1:CharacterProperties" as prop1 {
+    font = "Arial"
+    color = "Black"
+    size = 16
+  }
+
+  object "prop2:CharacterProperties" as prop2 {
+    font = "Arial"
+    color = "Black"
+    size = 14
+  }
+
+  object "prop3:CharacterProperties" as prop3 {
+    font = "Verdana"
+    color = "Blue"
+    size = 18
+  }
+
+  object "prop4:CharacterProperties" as prop4 {
+    font = "Verdana"
+    color = "Red"
+    size = 12
+  }
+}
+
+object "char0:Character" as char0 {
+  character = 'H'
+}
+
+object "char1:Character" as char1 {
+  character = 'e'
+}
+
+object "char2:Character" as char2 {
+  character = 'l'
+}
+
+object "char3:Character" as char3 {
+  character = 'l'
+}
+
+object "char4:Character" as char4 {
+  character = 'o'
+}
+
+object "char5:Character" as char5 {
+  character = 'W'
+}
+
+object "char6:Character" as char6 {
+  character = 'o'
+}
+
+object "char7:Character" as char7 {
+  character = 'r'
+}
+
+object "char8:Character" as char8 {
+  character = 'l'
+}
+
+object "char9:Character" as char9 {
+  character = 'd'
+}
+
+object "char10:Character" as char10 {
+  character = 'C'
+}
+
+object "char11:Character" as char11 {
+  character = 'S'
+}
+
+object "char12:Character" as char12 {
+  character = '5'
+}
+
+object "char13:Character" as char13 {
+  character = '8'
+}
+
+object "char14:Character" as char14 {
+  character = '0'
+}
+
+object "char15:Character" as char15 {
+  character = '0'
+}
+
+' Layout hints
+doc -[hidden]down-> factory
+factory -[hidden]down-> prop1
+prop1 -[hidden]right-> prop2
+prop2 -[hidden]right-> prop3
+prop3 -[hidden]right-> prop4
+prop4 -[hidden]down-> char0
+char0 -[hidden]down-> char1
+char1 -[hidden]down-> char2
+char2 -[hidden]down-> char3
+char3 -[hidden]down-> char4
+char4 -[hidden]down-> char5
+char5 -[hidden]down-> char6
+char6 -[hidden]down-> char7
+char7 -[hidden]down-> char8
+char8 -[hidden]down-> char9
+char9 -[hidden]down-> char10
+char10 -[hidden]down-> char11
+char11 -[hidden]down-> char12
+char12 -[hidden]down-> char13
+char13 -[hidden]down-> char14
+char14 -[hidden]down-> char15
+
+' Document relationships
+doc --> factory : propertiesFactory
+doc --> char0
+doc --> char1
+doc --> char2
+doc --> char3
+doc --> char4
+doc --> char5
+doc --> char6
+doc --> char7
+doc --> char8
+doc --> char9
+doc --> char10
+doc --> char11
+doc --> char12
+doc --> char13
+doc --> char14
+doc --> char15
+
+' Factory manages flyweights
+factory ..> prop1 : manages
+factory ..> prop2 : manages
+factory ..> prop3 : manages
+factory ..> prop4 : manages
+
+' Character to CharacterProperties relationships
+char0 --> prop1 : characterProperty
+char1 --> prop2 : characterProperty
+char2 --> prop2 : characterProperty
+char3 --> prop2 : characterProperty
+char4 --> prop2 : characterProperty
+char5 --> prop1 : characterProperty
+char6 --> prop2 : characterProperty
+char7 --> prop2 : characterProperty
+char8 --> prop2 : characterProperty
+char9 --> prop2 : characterProperty
+char10 --> prop3 : characterProperty
+char11 --> prop3 : characterProperty
+char12 --> prop4 : characterProperty
+char13 --> prop4 : characterProperty
+char14 --> prop4 : characterProperty
+char15 --> prop4 : characterProperty
+
+note right of factory
+  flyweights Map contains 4 entries:
+  "ArialBlack16" -> prop1
+  "ArialBlack14" -> prop2
+  "VerdanaBlue18" -> prop3
+  "VerdanaRed12" -> prop4
+end note
+
+@enduml
